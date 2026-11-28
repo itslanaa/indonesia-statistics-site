@@ -49,7 +49,7 @@ export function homeView(state) {
     + '<section class="card"><h2>Population, 2020–2025</h2>'
     + '<label class="ctl">Year in focus <select id="pop-year">' + POPULATION.years.map((p) => '<option value="' + p.year + '"' + (p.year === state.popYear ? " selected" : "") + ">" + p.year + "</option>").join("") + "</select></label>"
     + '<p class="big-num">' + pop.value.toFixed(2) + ' <span>million people in ' + pop.year + " — " + pop.basis + "</span></p>"
-    + barChart(popPoints, { label: "Population of Indonesia, million people", unit: "million", decimals: 1, highlight: POPULATION.years.findIndex((p) => p.year === state.popYear) })
+    + '<div class="chart-narrow">' + barChart(popPoints, { height: 210, label: "Population of Indonesia, million people", unit: "million", decimals: 1, highlight: POPULATION.years.findIndex((p) => p.year === state.popYear) }) + "</div>"
     + src("BPS — Statistics Indonesia: Population Census 2020 and mid-year projections.")
     + "</section>"
     + '<section class="card"><h2>Explore the numbers</h2>' + exploreLinks() + "</section>"
@@ -79,8 +79,9 @@ export function economyView(state) {
   const gPoints = ECONOMY.growth.map((p) => ({ label: String(p.year), value: p.value }));
   const nPoints = ECONOMY.gdpNominal.map((p) => ({ label: String(p.year), value: p.value }));
   const chart = state.econChart === "line"
-    ? lineChart(nPoints, { label: "GDP in current US dollars, billions", unit: "$bn", decimals: 0 })
-    : barChart(nPoints, { label: "GDP in current US dollars, billions", unit: "$bn", decimals: 0, highlight: ECONOMY.gdpNominal.findIndex((p) => p.year === state.econYear) });
+    ? lineChart(nPoints, { height: 210, label: "GDP in current US dollars, billions", unit: "$bn", decimals: 0 })
+    : barChart(nPoints, { height: 210, label: "GDP in current US dollars, billions", unit: "$bn", decimals: 0, highlight: ECONOMY.gdpNominal.findIndex((p) => p.year === state.econYear) });
+  const chartHtml = '<div class="chart-narrow">' + chart + "</div>";
   return pageHead("Economy", "Southeast Asia's largest economy: $1.40 trillion in 2024, growing just above 5% a year since the pandemic rebound.")
     + '<div class="kpis">'
     + kpi("$1.40tn", "GDP, 2024", "World Bank")
@@ -92,10 +93,10 @@ export function economyView(state) {
     + '<div class="ctl-row"><label class="ctl">Chart <select id="econ-chart"><option value="bar"' + (state.econChart === "bar" ? " selected" : "") + '>Bars</option><option value="line"' + (state.econChart === "line" ? " selected" : "") + ">Line</option></select></label>"
     + '<label class="ctl">Year in focus <select id="econ-year">' + ECONOMY.gdpNominal.map((p) => '<option value="' + p.year + '"' + (p.year === state.econYear ? " selected" : "") + ">" + p.year + "</option>").join("") + "</select></label></div>"
     + '<p class="big-num">$' + (ECONOMY.gdpNominal.find((p) => p.year === state.econYear) || {}).value + ' <span>billion in ' + state.econYear + " — growth " + g.value.toFixed(2) + "% that year</span></p>"
-    + chart
+    + chartHtml
     + src("World Bank, World Development Indicators (NY.GDP.MKTP.CD), current US$. In rupiah, GDP was " + ECONOMY.gdpIdr2024 + " in 2024 (BPS).")
     + "</section>"
-    + '<section class="card"><h2>Real growth, % a year</h2>' + barChart(gPoints, { label: "Real GDP growth, percent", unit: "%", decimals: 2, min: -3, highlight: ECONOMY.growth.findIndex((p) => p.year === state.econYear) }) + src("BPS, annual real GDP growth. The 2020 contraction (−2.07%) is the pandemic year; 2022 (5.31%) is the rebound.") + "</section>"
+    + '<section class="card"><h2>Real growth, % a year</h2>' + barChart(gPoints, { height: 260, label: "Real GDP growth, percent", unit: "%", decimals: 2, min: -3, highlight: ECONOMY.growth.findIndex((p) => p.year === state.econYear) }) + src("BPS, annual real GDP growth. The 2020 contraction (−2.07%) is the pandemic year; 2022 (5.31%) is the rebound.") + "</section>"
     + '<section class="card"><h2>Prices and living standards</h2>' + factRows([
       { k: "GDP per person (PPP)", v: "$16,608", s: "World Bank, 2024" },
       { k: "Inflation, Dec 2024 (year on year)", v: "1.57%", s: "BPS" },
