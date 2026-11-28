@@ -24,16 +24,17 @@ export function barChart(points, opts) {
   const iw = w - padL - padR, ih = h - padT - padB;
   const bw = iw / points.length;
   const y = (v) => padT + ih - ((v - lo) / (hi - lo)) * ih;
+  const y0 = y(0); // zero line: bars for negative values hang below it
   let s = "";
   s += '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(o.label || "Bar chart") + '">';
-  s += '<line x1="' + padL + '" y1="' + (padT + ih) + '" x2="' + (w - padR) + '" y2="' + (padT + ih) + '" stroke="#c9bfa8" stroke-width="1"/>';
+  s += '<line x1="' + padL + '" y1="' + y0.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y0.toFixed(1) + '" stroke="#c9bfa8" stroke-width="1"/>';
   s += '<text x="8" y="' + (padT + 4) + '" font-size="12" fill="#5c6b62">' + esc(o.unit) + "</text>";
   points.forEach((p, i) => {
     const x = padL + i * bw + bw * 0.18;
     const bwid = bw * 0.64;
-    const top = y(p.value);
+    const top = Math.min(y(p.value), y0);
     const col = i === o.highlight ? o.hiColour : o.colour;
-    s += '<rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bwid.toFixed(1) + '" height="' + Math.max(1, padT + ih - top).toFixed(1) + '" rx="3" fill="' + col + '"/>';
+    s += '<rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bwid.toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - y(p.value))).toFixed(1) + '" rx="3" fill="' + col + '"/>';
     s += '<text x="' + (x + bwid / 2).toFixed(1) + '" y="' + (top - 7).toFixed(1) + '" font-size="13" font-weight="700" fill="#14261f" text-anchor="middle">' + p.value.toFixed(o.decimals) + "</text>";
     s += '<text x="' + (x + bwid / 2).toFixed(1) + '" y="' + (padT + ih + 20) + '" font-size="12" fill="#3d4a43" text-anchor="middle">' + esc(p.label) + "</text>";
   });
