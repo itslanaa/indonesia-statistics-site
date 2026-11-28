@@ -1,0 +1,163 @@
+/* Indonesia in Numbers — own design: sand paper, deep green ink,
+   terracotta accent. System type only, so the first load is tiny. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #f6f1e7;
+  color: #14261f;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+a { color: #0f766e; }
+a:hover { color: #c14e24; }
+
+.topbar {
+  background: #123f38;
+  color: #f6f1e7;
+  padding: 14px 20px 0;
+}
+.brand {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand .mark {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: #c14e24;
+  border-radius: 4px 4px 4px 0;
+  flex: none;
+  transform: translateY(2px);
+}
+.brand strong { font-size: 24px; letter-spacing: -0.5px; }
+.brand span { font-size: 14px; color: #d9cfae; }
+nav {
+  max-width: 1080px;
+  margin: 12px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+nav a {
+  color: #e9e2cf;
+  text-decoration: none;
+  padding: 8px 11px;
+  border-radius: 8px 8px 0 0;
+  font-size: 15px;
+}
+nav a:hover { background: #1b524a; color: #fff; }
+nav a.active { background: #f6f1e7; color: #123f38; font-weight: 700; }
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 26px 20px 40px;
+}
+h1 { font-size: 38px; line-height: 1.1; margin: 4px 0 10px; letter-spacing: -1px; }
+h2 { font-size: 23px; margin: 0 0 12px; letter-spacing: -0.3px; }
+.lede { font-size: 19px; color: #3d4a43; max-width: 760px; margin: 0 0 22px; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 22px;
+}
+.kpi {
+  background: #fffdf8;
+  border: 1px solid #e2d9c6;
+  border-top: 5px solid #c14e24;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.kpi-v { font-size: 32px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.kpi-l { font-weight: 700; font-size: 15px; }
+.kpi-s { font-size: 13px; color: #5c6b62; }
+
+.card {
+  background: #fffdf8;
+  border: 1px solid #e2d9c6;
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 0 0 20px;
+}
+.card svg { width: 100%; height: auto; display: block; }
+.src { font-size: 13.5px; color: #5c6b62; margin: 10px 0 0; }
+.big-num { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.big-num span { font-size: 17px; font-weight: 400; letter-spacing: 0; color: #3d4a43; }
+
+table.facts { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.facts th { text-align: left; padding: 9px 8px 9px 0; border-bottom: 1px solid #e2d9c6; }
+table.facts td { padding: 9px 8px 9px 0; border-bottom: 1px solid #e2d9c6; font-variant-numeric: tabular-nums; }
+table.facts .f-src { color: #5c6b62; font-size: 13.5px; text-align: right; white-space: nowrap; }
+table.facts tr:last-child th, table.facts tr:last-child td { border-bottom: none; }
+
+.ctl { display: inline-block; font-weight: 700; font-size: 15px; margin: 0 18px 10px 0; }
+.ctl select {
+  font: inherit;
+  font-weight: 400;
+  padding: 7px 10px;
+  margin-left: 6px;
+  border: 1px solid #b9ac8f;
+  border-radius: 8px;
+  background: #fffdf8;
+  color: #14261f;
+}
+.ctl-row { display: flex; flex-wrap: wrap; }
+
+.explore {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.ex-card {
+  display: block;
+  background: #f6f1e7;
+  border: 1px solid #e2d9c6;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: #14261f;
+}
+.ex-card:hover { border-color: #c14e24; }
+.ex-card strong { display: block; font-size: 16px; }
+.ex-card span { font-size: 13.5px; color: #5c6b62; }
+.judge-note {
+  background: #123f38;
+  color: #f6f1e7;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 16px;
+}
+.judge-note::before { content: "How to check this site — "; font-weight: 700; color: #e8b25e; }
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 34px;
+  color: #5c6b62;
+  font-size: 14px;
+}
+footer a { color: #5c6b62; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  h1 { font-size: 30px; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .explore { grid-template-columns: repeat(2, 1fr); }
+  .kpi-v { font-size: 26px; }
+  .big-num { font-size: 32px; }
+  .card { padding: 16px; }
+  table.facts .f-src { white-space: normal; }
+}
+@media (max-width: 420px) {
+  .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .brand strong { font-size: 21px; }
+  nav a { padding: 7px 8px; font-size: 14px; }
+}
